@@ -781,7 +781,9 @@ class Worms:
         self.criteria = criteria
         self.detail = detail
         self.score0 = scoring.ScoreFunctionFactory.create_score_function("score0")
-        self.score0sym = scoring.symmetry.symmetrize_scorefunction(self.score0)
+        self.score0sym = scoring.symmetry.SymmetricScoreFunction()
+        for st in self.score0.get_nonzero_weighted_scoretypes():
+            self.score0sym.set_weight(st, self.score0[st]) 
         self.splicepoint_cache = {}
 
     def pose(
