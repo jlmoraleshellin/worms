@@ -14,7 +14,10 @@ class Null(WormCriteria):
         self.origin_seg = origin_seg
 
     def score(self, segpos, *, verbosity=False, **kw):
-        return 0.0
+        # modified Tguiziou
+        shape = segpos[0].shape[:-2]
+        return np.zeros(shape)
+        #return 0.0
 
     def alignment(self, segpos, **kw):
         return np.eye(4)
